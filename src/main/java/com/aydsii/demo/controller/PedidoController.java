@@ -24,7 +24,7 @@ import io.swagger.v3.oas.annotations.media.ExampleObject;
 
 @RestController
 @RequestMapping("/api/pedido")
-@Tag(name = "Pedido", description = "Compra de los productos del carrito")
+@Tag(name = "Pedido", description = "Gestion de productos")
 public class PedidoController {
 
     private final PedidoService pedidoService;

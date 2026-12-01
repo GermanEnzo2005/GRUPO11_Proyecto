@@ -14,12 +14,12 @@ public class SolicitudDevolucionDTO {
     private Long idPedido;
 
     @NotNull(message = "El ID del producto es obligatorio")
-    @Schema(description = "ID del producto a devolver", example = "1")
+    @Schema(description = "ID del producto a devolver", example = "2")
     private Long idProducto;
 
     @NotNull(message = "La cantidad a devolver es obligatoria")
     @Min(value = 1, message = "La cantidad mínima a devolver es 1")
-    @Schema(description = "Cantidad de unidades a devolver", example = "1")
+    @Schema(description = "Cantidad de unidades a devolver", example = "2")
     private Integer cantidad;
 
     @NotBlank(message = "Es obligatorio agregar un motivo para la devolución")
@@ -28,7 +28,7 @@ public class SolicitudDevolucionDTO {
     private String motivo;
 
     @Size(max = 45, message = "La descripción no puede superar los 45 caracteres")
-    @Schema(description = "Descripción adicional o enlace a fotos", example = "El envase llegó roto en la esquina")
+    @Schema(description = "Descripción adicional o enlace a fotos", example = "Un vaso vino rajadao")
     private String descripcion;
 
     public SolicitudDevolucionDTO() {}
