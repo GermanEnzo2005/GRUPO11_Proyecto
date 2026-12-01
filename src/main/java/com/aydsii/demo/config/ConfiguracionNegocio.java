@@ -6,7 +6,7 @@ import lombok.Getter;
 public class ConfiguracionNegocio {
 
     // la unica instancia, creada al cargar la clase y al tener el contructor privado es imposible crear un nuevo objeto
-    private static final ConfiguracionNegocio UNICA = new ConfiguracionNegocio();
+    private static ConfiguracionNegocio unica;
     
     private final int cantidadMayorista = 30;
     private final float descuentoMayorista = 0.15f;
@@ -14,7 +14,10 @@ public class ConfiguracionNegocio {
     private ConfiguracionNegocio() {
     }
 
-    public static ConfiguracionNegocio getUnica() {
-        return UNICA;
+    public static synchronized ConfiguracionNegocio getUnica() {
+        if (unica == null) {
+            unica = new ConfiguracionNegocio();
+        }
+        return unica;
     }
 }
